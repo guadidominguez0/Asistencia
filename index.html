@@ -62,7 +62,6 @@
             color: #787774;
         }
 
-        /* Menú desplegable */
         .menu-container {
             position: relative;
         }
@@ -359,14 +358,6 @@
             background: #f7f6f3;
         }
 
-        .btn-warning {
-            border: 1px solid #e9e9e7;
-        }
-
-        .btn-warning:hover {
-            background: #f7f6f3;
-        }
-
         .students-list {
             background: #ffffff;
             border: 1px solid #e9e9e7;
@@ -615,7 +606,6 @@
             color: #37352f;
         }
 
-        /* Modal */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -637,8 +627,10 @@
             background: #ffffff;
             border-radius: 8px;
             padding: 24px;
-            max-width: 500px;
+            max-width: 900px;
             width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
         }
 
@@ -685,25 +677,11 @@
             background: #2f2e2b;
         }
 
-        @media (max-width: 1200px) {
-            .main-content {
-                padding: 32px;
-            }
-        }
-
         @media (max-width: 768px) {
-            body {
-                padding: 0;
-            }
-
             .header {
                 padding: 20px;
                 flex-direction: column;
                 gap: 16px;
-            }
-
-            .header-left {
-                width: 100%;
             }
 
             .header h1 {
@@ -756,82 +734,6 @@
                 grid-template-columns: repeat(2, 1fr);
                 gap: 8px;
             }
-
-            .stat-card {
-                padding: 16px;
-            }
-
-            .tabs {
-                flex-wrap: nowrap;
-                overflow-x: scroll;
-                scrollbar-width: none;
-                -ms-overflow-style: none;
-            }
-
-            .tabs::-webkit-scrollbar {
-                display: none;
-            }
-
-            .course-actions {
-                flex-wrap: wrap;
-            }
-
-            .current-course {
-                font-size: 16px;
-                margin-right: 0;
-                margin-bottom: 8px;
-                width: 100%;
-            }
-
-            .empty-state {
-                padding: 40px 20px;
-            }
-
-            .empty-state-icon {
-                font-size: 2.5rem;
-            }
-
-            .students-list {
-                padding: 12px;
-            }
-
-            .grades-table-container {
-                padding: 0;
-            }
-
-            .grades-table {
-                font-size: 12px;
-            }
-
-            .grades-table th, .grades-table td {
-                padding: 8px;
-            }
-
-            .grade-input {
-                width: 60px;
-                padding: 4px 6px;
-                font-size: 12px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .header h1 {
-                font-size: 1.25rem;
-            }
-
-            .stats {
-                grid-template-columns: 1fr;
-            }
-
-            .student-actions {
-                flex-direction: column;
-                width: 100%;
-            }
-
-            .student-actions .btn {
-                width: 100%;
-                justify-content: center;
-            }
         }
 
         ::-webkit-scrollbar {
@@ -850,12 +752,6 @@
 
         ::-webkit-scrollbar-thumb:hover {
             background: #d3d3d1;
-        }
-
-        .btn:focus-visible,
-        .tab:focus-visible {
-            outline: 2px solid #37352f;
-            outline-offset: 2px;
         }
     </style>
 </head>
@@ -878,24 +774,24 @@
                 <div class="dropdown-menu" id="dropdownMenu">
                     <div class="menu-section" id="studentManagementSection" style="display: none;">
                         <div class="menu-section-title">Gestión de Estudiantes</div>
-                        <button class="menu-item" onclick="openAddStudentModal()">
-                            <span class="menu-item-icon">➕</span>
-                            Agregar Estudiante
-                        </button>
                         <button class="menu-item" onclick="openEditStudentsModal()">
-                            <span class="menu-item-icon">✏️</span>
-                            Editar Estudiantes
+                            <span class="menu-item-icon"></span>
+                            Gestionar Estudiantes
+                        </button>
+                        <button class="menu-item danger" onclick="clearCourseData()">
+                            <span class="menu-item-icon"></span>
+                            Borrar Estudiantes
                         </button>
                     </div>
                     
                     <div class="menu-section" id="courseManagementSection" style="display: none;">
                         <div class="menu-section-title">Gestión de Curso</div>
                         <button class="menu-item" onclick="renameCourse()">
-                            <span class="menu-item-icon">✏️</span>
+                            <span class="menu-item-icon"></span>
                             Renombrar Curso
                         </button>
                         <button class="menu-item danger" onclick="deleteCourse()">
-                            <span class="menu-item-icon">🗑️</span>
+                            <span class="menu-item-icon"></span>
                             Eliminar Curso
                         </button>
                     </div>
@@ -903,20 +799,16 @@
                     <div class="menu-section" id="dataManagementSection" style="display: none;">
                         <div class="menu-section-title">Gestión de Datos</div>
                         <button class="menu-item" onclick="exportData()">
-                            <span class="menu-item-icon">📥</span>
+                            <span class="menu-item-icon"></span>
                             Exportar Lista
                         </button>
                         <button class="menu-item" onclick="shareAsImage()">
-                            <span class="menu-item-icon">📸</span>
+                            <span class="menu-item-icon"></span>
                             Compartir Imagen
                         </button>
                         <button class="menu-item" onclick="resetAttendance()">
-                            <span class="menu-item-icon">🔄</span>
+                            <span class="menu-item-icon"></span>
                             Resetear Asistencia
-                        </button>
-                        <button class="menu-item danger" onclick="clearCourseData()">
-                            <span class="menu-item-icon">🗑️</span>
-                            Borrar Estudiantes
                         </button>
                     </div>
                 </div>
@@ -924,8 +816,7 @@
         </div>
 
         <div class="tabs-container">
-            <div class="tabs" id="courseTabs">
-            </div>
+            <div class="tabs" id="courseTabs"></div>
         </div>
 
         <div class="main-content">
@@ -938,8 +829,8 @@
 
             <div id="viewTabsContainer" style="display: none;">
                 <div class="view-tabs">
-                    <button class="view-tab active" onclick="switchView('attendance')">📋 Asistencia</button>
-                    <button class="view-tab" onclick="switchView('grades')">📊 Evaluaciones</button>
+                    <button class="view-tab active" onclick="switchView('attendance')">Asistencia</button>
+                    <button class="view-tab" onclick="switchView('grades')">Evaluaciones</button>
                 </div>
             </div>
 
@@ -996,8 +887,7 @@
                                     <th>Estudiante</th>
                                 </tr>
                             </thead>
-                            <tbody id="gradesTableBody">
-                            </tbody>
+                            <tbody id="gradesTableBody"></tbody>
                         </table>
                     </div>
                 </div>
@@ -1026,7 +916,6 @@
         </div>
     </div>
 
-    <!-- Modal Agregar Estudiante -->
     <div class="modal-overlay" id="addStudentModal">
         <div class="modal">
             <h3>Agregar Estudiante</h3>
@@ -1041,12 +930,10 @@
         </div>
     </div>
 
-    <!-- Modal Editar Estudiantes -->
     <div class="modal-overlay" id="editStudentsModal">
         <div class="modal">
             <h3>Editar Estudiantes</h3>
-            <div id="editStudentsList" style="max-height: 400px; overflow-y: auto;">
-            </div>
+            <div id="editStudentsList" style="max-height: 400px; overflow-y: auto;"></div>
             <div class="modal-buttons">
                 <button class="modal-btn modal-btn-cancel" onclick="closeEditStudentsModal()">Cerrar</button>
             </div>
@@ -1065,11 +952,11 @@
         });
 
         function loadData() {
-            const savedCourses = JSON.parse(localStorage.getItem('courses') || '{}');
+            const savedCourses = localStorage.getItem('courses');
             const savedCurrentCourse = localStorage.getItem('currentCourse');
             const savedDate = localStorage.getItem('currentAttendanceDate');
             
-            courses = savedCourses;
+            courses = savedCourses ? JSON.parse(savedCourses) : {};
             currentCourse = savedCurrentCourse;
 
             Object.keys(courses).forEach(courseId => {
@@ -1344,28 +1231,45 @@
             const students = courses[currentCourse].students;
             const container = document.getElementById('editStudentsList');
 
+            let html = '<div style="display: flex; flex-direction: column; gap: 12px;">';
+            
+            html += `
+                <div style="border: 2px solid #37352f; border-radius: 4px; padding: 12px; background: #f7f6f3;">
+                    <div style="font-weight: 600; margin-bottom: 8px; color: #37352f; font-size: 14px;">Nuevo Estudiante</div>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" 
+                            id="new-student-name" 
+                            style="flex: 1; padding: 6px 8px; border: 1px solid #e9e9e7; border-radius: 4px; font-size: 14px;"
+                            placeholder="Nombre">
+                        <input type="text" 
+                            id="new-student-lastname" 
+                            style="flex: 1; padding: 6px 8px; border: 1px solid #e9e9e7; border-radius: 4px; font-size: 14px;"
+                            placeholder="Apellido">
+                        <button onclick="addStudentFromEditModal()" 
+                            style="padding: 6px 16px; background: #37352f; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 13px; white-space: nowrap;">
+                            Agregar
+                        </button>
+                    </div>
+                </div>
+            `;
+
             if (students.length === 0) {
-                container.innerHTML = '<p style="text-align: center; color: #787774; padding: 20px;">No hay estudiantes para editar.</p>';
+                html += '<p style="text-align: center; color: #787774; padding: 20px;">No hay estudiantes registrados. Agrega el primero arriba.</p>';
             } else {
-                let html = '<div style="display: flex; flex-direction: column; gap: 12px;">';
                 students.forEach(student => {
                     html += `
                         <div style="border: 1px solid #e9e9e7; border-radius: 4px; padding: 12px;">
-                            <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+                            <div style="display: flex; gap: 8px; align-items: center;">
                                 <input type="text" value="${student.name}" 
                                     id="edit-name-${student.id}" 
+                                    onchange="autoSaveStudentEdit(${student.id})"
                                     style="flex: 1; padding: 6px 8px; border: 1px solid #e9e9e7; border-radius: 4px; font-size: 14px;"
                                     placeholder="Nombre">
                                 <input type="text" value="${student.lastName}" 
                                     id="edit-lastname-${student.id}" 
+                                    onchange="autoSaveStudentEdit(${student.id})"
                                     style="flex: 1; padding: 6px 8px; border: 1px solid #e9e9e7; border-radius: 4px; font-size: 14px;"
                                     placeholder="Apellido">
-                            </div>
-                            <div style="display: flex; gap: 8px;">
-                                <button onclick="saveStudentEdit(${student.id})" 
-                                    style="flex: 1; padding: 6px 12px; background: #37352f; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 13px;">
-                                    Guardar
-                                </button>
                                 <button onclick="removeStudent(${student.id}); updateEditStudentsList();" 
                                     style="padding: 6px 12px; background: #f7f6f3; color: #e74c3c; border: 1px solid #e9e9e7; border-radius: 4px; cursor: pointer; font-size: 13px;">
                                     Eliminar
@@ -1374,25 +1278,29 @@
                         </div>
                     `;
                 });
-                html += '</div>';
-                container.innerHTML = html;
             }
+            html += '</div>';
+            container.innerHTML = html;
 
             document.getElementById('editStudentsModal').classList.add('active');
+            
+            setTimeout(() => {
+                const newNameInput = document.getElementById('new-student-name');
+                if (newNameInput) newNameInput.focus();
+            }, 100);
         }
 
         function closeEditStudentsModal() {
             document.getElementById('editStudentsModal').classList.remove('active');
         }
 
-        function saveStudentEdit(studentId) {
+        function autoSaveStudentEdit(studentId) {
             if (!currentCourse || !courses[currentCourse]) return;
 
             const newName = document.getElementById(`edit-name-${studentId}`).value.trim();
             const newLastName = document.getElementById(`edit-lastname-${studentId}`).value.trim();
 
             if (!newName || !newLastName) {
-                alert('El nombre y apellido no pueden estar vacíos.');
                 return;
             }
 
@@ -1403,8 +1311,46 @@
                 saveData();
                 updateStudentsList();
                 updateGradesTable();
-                alert('Estudiante actualizado correctamente.');
             }
+        }
+
+        function addStudentFromEditModal() {
+            if (!currentCourse || !courses[currentCourse]) return;
+
+            const name = document.getElementById('new-student-name').value.trim();
+            const lastName = document.getElementById('new-student-lastname').value.trim();
+
+            if (!name || !lastName) {
+                alert('Por favor, ingresa el nombre y apellido del estudiante.');
+                return;
+            }
+
+            const students = courses[currentCourse].students;
+            
+            const existingStudent = students.find(s => 
+                s.name.toLowerCase() === name.toLowerCase() && 
+                s.lastName.toLowerCase() === lastName.toLowerCase()
+            );
+
+            if (existingStudent) {
+                alert('Este estudiante ya está registrado en el curso.');
+                return;
+            }
+
+            const student = {
+                id: Date.now(),
+                name: name,
+                lastName: lastName,
+                attendance: 'not-marked'
+            };
+
+            students.push(student);
+            saveData();
+            updateStudentsList();
+            updateStats();
+            updateGradesTable();
+            
+            updateEditStudentsList();
         }
 
         function updateEditStudentsList() {
@@ -1744,97 +1690,6 @@
             ctx.fillRect(0, 0, width, height);
 
             ctx.fillStyle = '#2c3e50';
-            ctx.fillRect(0, 0, width, headerHeight);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 28px Arial';
-            ctx.textAlign = 'center';
-            ctx.fillText('LISTA DE ASISTENCIA', width / 2, 35);
-
-            ctx.font = 'bold 22px Arial';
-            ctx.fillText(course.name, width / 2, 65);
-
-            ctx.font = '16px Arial';
-            ctx.fillText(currentDate, width / 2, 90);
-
-            ctx.strokeStyle = '#ecf0f1';
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(padding, headerHeight + 15);
-            ctx.lineTo(width - padding, headerHeight + 15);
-            ctx.stroke();
-
-            let yPosition = headerHeight + 45;
-            ctx.textAlign = 'left';
-
-            students.forEach((student, index) => {
-                if (index % 2 === 0) {
-                    ctx.fillStyle = '#fafafa';
-                    ctx.fillRect(padding, yPosition - 25, width - (padding * 2), studentHeight);
-                }
-
-                ctx.fillStyle = '#7f8c8d';
-                ctx.font = 'bold 16px Arial';
-                ctx.fillText(`${index + 1}.`, padding + 10, yPosition);
-
-                ctx.fillStyle = '#2c3e50';
-                ctx.font = '18px Arial';
-                const studentName = `${student.name} ${student.lastName}`;
-                ctx.fillText(studentName, padding + 50, yPosition);
-
-                let statusText, statusColor, bgColor, borderColor;
-                switch (student.attendance) {
-                    case 'present':
-                        statusText = '✓ PRESENTE';
-                        statusColor = '#27ae60';
-                        bgColor = '#d5f4e6';
-                        borderColor = '#27ae60';
-                        break;
-                    case 'absent':
-                        statusText = '✗ AUSENTE';
-                        statusColor = '#e74c3c';
-                        bgColor = '#fadbd8';
-                        borderColor = '#e74c3c';
-                        break;
-                    default:
-                        statusText = '? SIN MARCAR';
-                        statusColor = '#f39c12';
-                        bgColor = '#fef5e7';
-                        borderColor = '#f39c12';
-                }
-
-                ctx.fillStyle = bgColor;
-                const statusWidth = 120;
-                const statusX = width - padding - statusWidth;
-                ctx.fillRect(statusX, yPosition - 18, statusWidth, 26);
-
-                ctx.strokeStyle = borderColor;
-                ctx.lineWidth = 1;
-                ctx.strokeRect(statusX, yPosition - 18, statusWidth, 26);
-
-                ctx.fillStyle = statusColor;
-                ctx.font = 'bold 12px Arial';
-                ctx.textAlign = 'center';
-                ctx.fillText(statusText, statusX + statusWidth / 2, yPosition - 4);
-
-                yPosition += studentHeight;
-                ctx.textAlign = 'left';
-            });
-
-            const statsY = yPosition + 15;
-            const present = students.filter(s => s.attendance === 'present').length;
-            const absent = students.filter(s => s.attendance === 'absent').length;
-            const total = students.length;
-            const percentage = total > 0 ? Math.round((present / total) * 100) : 0;
-
-            ctx.fillStyle = '#ecf0f1';
-            ctx.fillRect(padding, statsY, width - (padding * 2), 50);
-
-            ctx.strokeStyle = '#bdc3c7';
-            ctx.lineWidth = 1;
-            ctx.strokeRect(padding, statsY, width - (padding * 2), 50);
-
-            ctx.fillStyle = '#2c3e50';
             ctx.font = 'bold 16px Arial';
             ctx.textAlign = 'center';
             ctx.fillText(`RESUMEN: ${total} estudiantes • ${present} presentes • ${absent} ausentes • ${percentage}% asistencia`, width / 2, statsY + 30);
@@ -1920,6 +1775,17 @@
                     }
                 });
             }
+
+            document.getElementById('editStudentsList').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    if (e.target.id === 'new-student-name') {
+                        const lastNameInput = document.getElementById('new-student-lastname');
+                        if (lastNameInput) lastNameInput.focus();
+                    } else if (e.target.id === 'new-student-lastname') {
+                        addStudentFromEditModal();
+                    }
+                }
+            });
         });
 
         init();
