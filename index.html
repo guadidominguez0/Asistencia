@@ -1,761 +1,15 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sistema de Asistencia</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: #ffffff;
-            min-height: 100vh;
-            padding: 0;
-            color: #37352f;
-        }
-
-        .container {
-            width: 100%;
-            min-height: 100vh;
-            background: #ffffff;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .header {
-            background: #ffffff;
-            border-bottom: 1px solid #e9e9e7;
-            color: #37352f;
-            padding: 24px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .header-left {
-            text-align: center;
-            flex: 1;
-        }
-
-        .header h1 {
-            font-size: 2rem;
-            margin-bottom: 8px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            color: #37352f;
-        }
-
-        .date-display {
-            background: #f7f6f3;
-            padding: 8px 16px;
-            border-radius: 6px;
-            display: inline-block;
-            margin-top: 8px;
-            font-size: 14px;
-            font-weight: 500;
-            color: #787774;
-        }
-
-        .menu-container {
-            position: relative;
-        }
-
-        .menu-btn {
-            background: #37352f;
-            color: #ffffff;
-            border: none;
-            padding: 10px 16px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 500;
-            transition: all 0.15s ease;
-            font-family: inherit;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .menu-btn:hover {
-            background: #2f2e2b;
-        }
-
-        .menu-icon {
-            width: 20px;
-            height: 20px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 3px;
-        }
-
-        .menu-icon span {
-            display: block;
-            width: 100%;
-            height: 2px;
-            background: #ffffff;
-            border-radius: 2px;
-        }
-
-        .dropdown-menu {
-            position: absolute;
-            top: calc(100% + 8px);
-            right: 0;
-            background: #ffffff;
-            border: 1px solid #e9e9e7;
-            border-radius: 6px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            min-width: 280px;
-            z-index: 1000;
-            display: none;
-            overflow: hidden;
-        }
-
-        .dropdown-menu.active {
-            display: block;
-        }
-
-        .menu-section {
-            border-bottom: 1px solid #e9e9e7;
-        }
-
-        .menu-section:last-child {
-            border-bottom: none;
-        }
-
-        .menu-section-title {
-            padding: 12px 16px 8px;
-            font-size: 11px;
-            font-weight: 600;
-            color: #787774;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .menu-item {
-            padding: 12px 16px;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 14px;
-            color: #37352f;
-            border: none;
-            background: transparent;
-            width: 100%;
-            text-align: left;
-            font-family: inherit;
-        }
-
-        .menu-item:hover {
-            background: #f7f6f3;
-        }
-
-        .menu-item-icon {
-            font-size: 16px;
-            width: 20px;
-            text-align: center;
-        }
-
-        .menu-item.danger {
-            color: #e74c3c;
-        }
-
-        .menu-item.danger:hover {
-            background: #fadbd8;
-        }
-
-        .tabs-container {
-            background: #ffffff;
-            border-bottom: 1px solid #e9e9e7;
-            padding: 0 40px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .tabs {
-            display: flex;
-            overflow-x: auto;
-            gap: 4px;
-            padding: 8px 0;
-        }
-
-        .tab {
-            padding: 6px 12px;
-            background: transparent;
-            color: #787774;
-            border: none;
-            cursor: pointer;
-            white-space: nowrap;
-            font-size: 14px;
-            font-weight: 500;
-            border-radius: 4px;
-            transition: all 0.15s ease;
-            font-family: inherit;
-        }
-
-        .tab.active {
-            background: #f7f6f3;
-            color: #37352f;
-        }
-
-        .tab:hover:not(.active) {
-            background: #f7f6f3;
-            color: #37352f;
-        }
-
-        .add-tab-btn {
-            background: transparent;
-            color: #787774;
-            border: 1px solid #e9e9e7;
-            padding: 6px 12px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 500;
-            border-radius: 4px;
-            transition: all 0.15s ease;
-            font-family: inherit;
-        }
-
-        .add-tab-btn:hover {
-            background: #f7f6f3;
-            color: #37352f;
-        }
-
-        .view-tabs {
-            display: flex;
-            gap: 0;
-            margin-bottom: 24px;
-            border-bottom: 1px solid #e9e9e7;
-        }
-
-        .view-tab {
-            padding: 8px 16px;
-            background: transparent;
-            color: #787774;
-            border: none;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 500;
-            border-radius: 0;
-            transition: all 0.15s ease;
-            font-family: inherit;
-            position: relative;
-            border-bottom: 2px solid transparent;
-        }
-
-        .view-tab.active {
-            color: #37352f;
-            border-bottom-color: #37352f;
-        }
-
-        .view-tab:hover:not(.active) {
-            color: #37352f;
-            background: #f7f6f3;
-        }
-
-        .main-content {
-            padding: 40px;
-            flex: 1;
-            max-width: 1200px;
-            margin: 0 auto;
-            width: 100%;
-        }
-
-        .section {
-            margin-bottom: 40px;
-        }
-
-        .section h2 {
-            color: #37352f;
-            margin-bottom: 16px;
-            font-size: 1.25rem;
-            font-weight: 600;
-            letter-spacing: -0.25px;
-        }
-
-        .form-group {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 16px;
-            flex-wrap: wrap;
-        }
-
-        .form-group input, .form-group textarea {
-            flex: 1;
-            min-width: 200px;
-            padding: 8px 12px;
-            border: 1px solid #e9e9e7;
-            border-radius: 4px;
-            font-size: 14px;
-            font-family: inherit;
-            transition: all 0.15s ease;
-            background: #ffffff;
-            color: #37352f;
-        }
-
-        .form-group textarea {
-            min-height: 80px;
-            resize: vertical;
-        }
-
-        .form-group input:focus, .form-group textarea:focus {
-            outline: none;
-            border-color: #37352f;
-            background: #ffffff;
-        }
-
-        .form-group input::placeholder, .form-group textarea::placeholder {
-            color: #9b9a97;
-        }
-
-        .btn {
-            background: #37352f;
-            color: #ffffff;
-            border: none;
-            padding: 8px 12px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 500;
-            transition: all 0.15s ease;
-            font-family: inherit;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .btn:hover {
-            background: #2f2e2b;
-        }
-
-        .btn-small {
-            padding: 6px 10px;
-            font-size: 13px;
-        }
-
-        .btn-success {
-            border: 1px solid #e9e9e7;
-        }
-
-        .btn-success:hover {
-            background: #f7f6f3;
-        }
-
-        .btn-danger {
-            border: 1px solid #e9e9e7;
-        }
-
-        .btn-danger:hover {
-            background: #f7f6f3;
-        }
-
-        .students-list {
-            background: #ffffff;
-            border: 1px solid #e9e9e7;
-            border-radius: 4px;
-            padding: 16px;
-        }
-
-        .student-item {
-            background: #ffffff;
-            border: 1px solid #e9e9e7;
-            border-radius: 4px;
-            padding: 12px;
-            margin-bottom: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: all 0.15s ease;
-        }
-
-        .student-item:hover {
-            background: #f7f6f3;
-        }
-
-        .student-info {
-            font-size: 14px;
-            font-weight: 500;
-            color: #37352f;
-            display: flex;
-            align-items: center;
-        }
-
-        .student-actions {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .attendance-status {
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: 500;
-            margin-left: 12px;
-        }
-
-        .present {
-            background: #f7f6f3;
-            color: #37352f;
-        }
-
-        .absent {
-            background: #f7f6f3;
-            color: #37352f;
-        }
-
-        .not-marked {
-            background: #f7f6f3;
-            color: #787774;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 12px;
-            margin-top: 16px;
-        }
-
-        .stat-card {
-            background: #ffffff;
-            border: 1px solid #e9e9e7;
-            padding: 20px;
-            border-radius: 4px;
-            text-align: center;
-            transition: all 0.15s ease;
-        }
-
-        .stat-card:hover {
-            background: #f7f6f3;
-        }
-
-        .stat-number {
-            font-size: 2rem;
-            font-weight: 700;
-            color: #37352f;
-            margin-bottom: 8px;
-        }
-
-        .stat-label {
-            color: #787774;
-            margin-top: 4px;
-            font-size: 12px;
-            font-weight: 500;
-        }
-
-        .empty-state {
-            text-align: center;
-            color: #787774;
-            padding: 60px 40px;
-        }
-
-        .empty-state-icon {
-            font-size: 3rem;
-            margin-bottom: 16px;
-            opacity: 0.5;
-        }
-
-        .empty-state h3 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-bottom: 8px;
-            color: #37352f;
-        }
-
-        .empty-state p {
-            font-size: 14px;
-            line-height: 1.6;
-            margin-bottom: 16px;
-        }
-
-        .info-box {
-            background: #f7f6f3;
-            border: 1px solid #e9e9e7;
-            padding: 16px;
-            border-radius: 4px;
-            font-size: 13px;
-            color: #787774;
-            line-height: 1.6;
-        }
-
-        .info-box strong {
-            color: #37352f;
-        }
-
-        .course-actions {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 16px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .current-course {
-            font-size: 18px;
-            font-weight: 600;
-            color: #37352f;
-            margin-right: 16px;
-            padding: 4px 0;
-        }
-
-        .grades-table-container {
-            background: #ffffff;
-            border: 1px solid #e9e9e7;
-            border-radius: 4px;
-            padding: 0;
-            overflow-x: auto;
-        }
-
-        .grades-table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 600px;
-        }
-
-        .grades-table th {
-            background: #f7f6f3;
-            color: #37352f;
-            padding: 12px;
-            text-align: left;
-            font-weight: 600;
-            font-size: 13px;
-            white-space: nowrap;
-            border-bottom: 1px solid #e9e9e7;
-        }
-
-        .grades-table td {
-            padding: 12px;
-            border-bottom: 1px solid #e9e9e7;
-            font-size: 14px;
-        }
-
-        .grades-table tr:hover {
-            background: #f7f6f3;
-        }
-
-        .grades-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .student-name-cell {
-            font-weight: 500;
-            color: #37352f;
-            white-space: nowrap;
-        }
-
-        .grade-input {
-            width: 80px;
-            padding: 6px 8px;
-            border: 1px solid #e9e9e7;
-            border-radius: 4px;
-            font-size: 14px;
-            font-family: inherit;
-            transition: all 0.15s ease;
-            text-align: center;
-            background: #ffffff;
-            color: #37352f;
-        }
-
-        .grade-input:focus {
-            outline: none;
-            border-color: #37352f;
-            background: #ffffff;
-        }
-
-        .column-header {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .column-date {
-            font-size: 13px;
-            font-weight: 600;
-            color: #37352f;
-        }
-
-        .column-description {
-            font-size: 11px;
-            font-weight: 400;
-            color: #787774;
-        }
-
-        .delete-column-btn {
-            background: transparent;
-            color: #787774;
-            border: 1px solid #e9e9e7;
-            padding: 3px 6px;
-            border-radius: 3px;
-            cursor: pointer;
-            font-size: 11px;
-            margin-top: 4px;
-            transition: all 0.15s ease;
-            width: 80px;
-        }
-
-        .delete-column-btn:hover {
-            background: #f7f6f3;
-            color: #37352f;
-        }
-
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 2000;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-        }
-
-        .modal {
-            background: #ffffff;
-            border-radius: 8px;
-            padding: 24px;
-            max-width: 900px;
-            width: 90%;
-            max-height: 80vh;
-            overflow-y: auto;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-        }
-
-        .modal h3 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: #37352f;
-            margin-bottom: 16px;
-        }
-
-        .modal-buttons {
-            display: flex;
-            gap: 8px;
-            justify-content: flex-end;
-            margin-top: 20px;
-        }
-
-        .modal-btn {
-            padding: 8px 16px;
-            border-radius: 4px;
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            border: none;
-            font-family: inherit;
-            transition: all 0.15s ease;
-        }
-
-        .modal-btn-cancel {
-            background: #f7f6f3;
-            color: #37352f;
-        }
-
-        .modal-btn-cancel:hover {
-            background: #e9e9e7;
-        }
-
-        .modal-btn-confirm {
-            background: #37352f;
-            color: #ffffff;
-        }
-
-        .modal-btn-confirm:hover {
-            background: #2f2e2b;
-        }
-
-        @media (max-width: 768px) {
-            .header {
-                padding: 20px;
-                flex-direction: column;
-                gap: 16px;
-            }
-
-            .header h1 {
-                font-size: 1.5rem;
-            }
-
-            .menu-container {
-                width: 100%;
-            }
-
-            .menu-btn {
-                width: 100%;
-                justify-content: center;
-            }
-
-            .dropdown-menu {
-                left: 0;
-                right: 0;
-                min-width: auto;
-            }
-
-            .tabs-container {
-                padding: 0 20px;
-            }
-
-            .main-content {
-                padding: 24px 20px;
-            }
-            
-            .form-group {
-                flex-direction: column;
-            }
-            
-            .form-group input {
-                min-width: 100%;
-            }
-            
-            .student-item {
-                flex-direction: column;
-                gap: 12px;
-                text-align: center;
-                padding: 12px;
-            }
-
-            .student-actions {
-                justify-content: center;
-            }
-            
-            .stats {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 8px;
-            }
-        }
-
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #e9e9e7;
-            border-radius: 3px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: #d3d3d1;
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
     <div class="container">
         <div class="header">
@@ -773,7 +27,7 @@
                     Menú
                 </button>
                 <div class="dropdown-menu" id="dropdownMenu">
-                    <div class="menu-section" id="studentManagementSection" style="display: none;">
+                    <div class="menu-section" id="studentManagementSection" style="display: none">
                         <div class="menu-section-title">Gestión de Estudiantes</div>
                         <button class="menu-item" onclick="openEditStudentsModal()">
                             <span class="menu-item-icon"></span>
@@ -784,8 +38,8 @@
                             Borrar Estudiantes
                         </button>
                     </div>
-                    
-                    <div class="menu-section" id="courseManagementSection" style="display: none;">
+
+                    <div class="menu-section" id="courseManagementSection" style="display: none">
                         <div class="menu-section-title">Gestión de Curso</div>
                         <button class="menu-item" onclick="renameCourse()">
                             <span class="menu-item-icon"></span>
@@ -796,16 +50,20 @@
                             Eliminar Curso
                         </button>
                     </div>
-                    
-                    <div class="menu-section" id="dataManagementSection" style="display: none;">
+
+                    <div class="menu-section" id="dataManagementSection" style="display: none">
                         <div class="menu-section-title">Gestión de Datos</div>
-                        <button class="menu-item" onclick="exportData()">
+                        <button class="menu-item" onclick="exportCompleteData()">
                             <span class="menu-item-icon"></span>
-                            Exportar Lista
+                            Exportar Reporte Completo
                         </button>
-                        <button class="menu-item" onclick="shareAsImage()">
+                        <button class="menu-item" onclick="exportJSON()">
                             <span class="menu-item-icon"></span>
-                            Compartir Imagen
+                            Exportar Datos (JSON)
+                        </button>
+                        <button class="menu-item" onclick="triggerImportJSON()">
+                            <span class="menu-item-icon"></span>
+                            Importar Datos (JSON)
                         </button>
                         <button class="menu-item" onclick="resetAttendance()">
                             <span class="menu-item-icon"></span>
@@ -828,25 +86,56 @@
                 </div>
             </div>
 
-            <div id="viewTabsContainer" style="display: none;">
+            <div id="viewTabsContainer" style="display: none">
                 <div class="view-tabs">
-                    <button class="view-tab active" onclick="switchView('attendance')">Asistencia</button>
-                    <button class="view-tab" onclick="switchView('grades')">Evaluaciones</button>
+                    <button class="view-tab active" onclick="switchView('attendance')">
+                        Asistencia
+                    </button>
+                    <button class="view-tab" onclick="switchView('grades')">
+                        Evaluaciones
+                    </button>
+                    <button class="view-tab" onclick="switchView('history')">
+                        Historial
+                    </button>
                 </div>
             </div>
 
             <div id="attendanceView">
-                <div class="section" id="studentsListSection" style="display: none;">
-                    <h2>Lista de Estudiantes</h2>
+                <div class="section" id="studentsListSection" style="display: none">
+                    <div style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 16px;
+                flex-wrap: wrap;
+                gap: 12px;
+              ">
+                        <h2 style="margin-bottom: 0">Lista de Estudiantes</h2>
+                        <div style="display: flex; gap: 8px; align-items: center">
+                            <input type="date" id="attendanceDatePicker" style="
+                    padding: 8px 12px;
+                    border: 1px solid #e9e9e7;
+                    border-radius: 4px;
+                    font-size: 14px;
+                  " />
+                            <button class="btn" onclick="saveAttendanceToHistory()" id="saveAttendanceBtn">
+                                Guardar
+                            </button>
+                        </div>
+                    </div>
                     <div class="students-list" id="studentsList">
                         <div class="empty-state">
                             <div class="empty-state-icon">👨‍🎓</div>
                             <p>No hay estudiantes registrados en este curso.</p>
                         </div>
                     </div>
+                    <div class="info-box" style="margin-bottom: 16px; margin-top: 8px">
+                        <strong>Nota:</strong> Marca la asistencia y presiona "Guardar"
+                        para registrarla en el historial.
+                    </div>
                 </div>
 
-                <div class="section" id="statsSection" style="display: none;">
+                <div class="section" id="statsSection" style="display: none">
                     <h2>Estadísticas del Día</h2>
                     <div class="stats">
                         <div class="stat-card">
@@ -869,17 +158,20 @@
                 </div>
             </div>
 
-            <div id="gradesView" style="display: none;">
-                <div class="section" id="addColumnSection" style="display: none;">
+            <div id="gradesView" style="display: none">
+                <div class="section" id="addColumnSection" style="display: none">
                     <h2>Agregar Evaluación</h2>
                     <div class="form-group">
-                        <input type="date" id="evaluationDate" placeholder="Fecha">
-                        <textarea id="evaluationDescription" placeholder="Descripción de la evaluación" rows="2"></textarea>
-                        <button class="btn" onclick="addEvaluationColumn()">+ Agregar Columna</button>
+                        <input type="date" id="evaluationDate" placeholder="Fecha" />
+                        <textarea id="evaluationDescription" placeholder="Descripción de la evaluación"
+                            rows="2"></textarea>
+                        <button class="btn" onclick="addEvaluationColumn()">
+                            + Agregar Columna
+                        </button>
                     </div>
                 </div>
 
-                <div class="section" id="gradesTableSection" style="display: none;">
+                <div class="section" id="gradesTableSection" style="display: none">
                     <h2>Tabla de Evaluaciones</h2>
                     <div class="grades-table-container">
                         <table class="grades-table" id="gradesTable">
@@ -893,14 +185,62 @@
                     </div>
                 </div>
 
-                <div class="section" id="gradesManagementSection" style="display: none;">
+                <div class="section" id="gradesManagementSection" style="display: none">
                     <h2>Gestión de Evaluaciones</h2>
-                    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
-                        <button class="btn btn-small" onclick="exportGrades()">Exportar Evaluaciones</button>
-                        <button class="btn btn-small btn-danger" onclick="clearAllGrades()">Borrar Todas las Notas</button>
+                    <div style="
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+                margin-bottom: 16px;
+              ">
+                        <button class="btn btn-small btn-danger" onclick="clearAllGrades()">
+                            Borrar Todas las Notas
+                        </button>
                     </div>
-                    <div class="info-box">
-                        <strong>Información:</strong> Las evaluaciones se guardan automáticamente. Puedes agregar múltiples columnas para diferentes evaluaciones.
+                </div>
+            </div>
+
+            <div id="historyView" style="display: none">
+                <div class="section" id="historyStatsSection" style="display: none">
+                    <h2>Estadísticas Históricas</h2>
+                    <div class="stats">
+                        <div class="stat-card">
+                            <div class="stat-number" id="historyTotalDays">0</div>
+                            <div class="stat-label">Días Registrados</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="historyAvgAttendance">0%</div>
+                            <div class="stat-label">Asistencia Promedio</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="historyTotalPresent">0</div>
+                            <div class="stat-label">Total Presentes</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="historyTotalAbsent">0</div>
+                            <div class="stat-label">Total Ausentes</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section" id="historyTableSection" style="display: none">
+                    <h2>Historial de Asistencia</h2>
+                    <div style="
+                margin-bottom: 16px;
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+              ">
+                    </div>
+                    <div class="grades-table-container">
+                        <table class="grades-table" id="historyTable">
+                            <thead>
+                                <tr>
+                                    <th>Estudiante</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody"></tbody>
+                        </table>
                     </div>
                 </div>
             </div>
@@ -909,9 +249,14 @@
                 <div class="empty-state">
                     <div class="empty-state-icon">📚</div>
                     <h3>Bienvenido al Sistema de Asistencia</h3>
-                    <p>Crea tu primer curso para comenzar a gestionar la asistencia de tus estudiantes.</p>
-                    <br>
-                    <button class="btn" onclick="showAddCoursePrompt()">+ Crear Primer Curso</button>
+                    <p>
+                        Crea tu primer curso para comenzar a gestionar la asistencia de
+                        tus estudiantes.
+                    </p>
+                    <br />
+                    <button class="btn" onclick="showAddCoursePrompt()">
+                        + Crear Primer Curso
+                    </button>
                 </div>
             </div>
         </div>
@@ -920,13 +265,17 @@
     <div class="modal-overlay" id="addStudentModal">
         <div class="modal">
             <h3>Agregar Estudiante</h3>
-            <div class="form-group" style="flex-direction: column;">
-                <input type="text" id="modalStudentName" placeholder="Nombre del estudiante">
-                <input type="text" id="modalStudentLastName" placeholder="Apellido del estudiante">
+            <div class="form-group" style="flex-direction: column">
+                <input type="text" id="modalStudentName" placeholder="Nombre del estudiante" />
+                <input type="text" id="modalStudentLastName" placeholder="Apellido del estudiante" />
             </div>
             <div class="modal-buttons">
-                <button class="modal-btn modal-btn-cancel" onclick="closeAddStudentModal()">Cancelar</button>
-                <button class="modal-btn modal-btn-confirm" onclick="addStudentFromModal()">Agregar</button>
+                <button class="modal-btn modal-btn-cancel" onclick="closeAddStudentModal()">
+                    Cancelar
+                </button>
+                <button class="modal-btn modal-btn-confirm" onclick="addStudentFromModal()">
+                    Agregar
+                </button>
             </div>
         </div>
     </div>
@@ -934,862 +283,17 @@
     <div class="modal-overlay" id="editStudentsModal">
         <div class="modal">
             <h3>Editar Estudiantes</h3>
-            <div id="editStudentsList" style="max-height: 400px; overflow-y: auto;"></div>
+            <div id="editStudentsList" style="max-height: 400px; overflow-y: auto"></div>
             <div class="modal-buttons">
-                <button class="modal-btn modal-btn-cancel" onclick="closeEditStudentsModal()">Cerrar</button>
+                <button class="modal-btn modal-btn-cancel" onclick="closeEditStudentsModal()">
+                    Cerrar
+                </button>
             </div>
         </div>
     </div>
-
-    <script>
-        let courses = {};
-        let currentCourse = null;
-        let currentView = 'attendance';
-        let currentDate = new Date().toLocaleDateString('es-ES', {
-            weekday: 'long',
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric'
-        });
-
-        function loadData() {
-            const savedCourses = localStorage.getItem('courses');
-            const savedCurrentCourse = localStorage.getItem('currentCourse');
-            const savedDate = localStorage.getItem('currentAttendanceDate');
-            
-            courses = savedCourses ? JSON.parse(savedCourses) : {};
-            currentCourse = savedCurrentCourse;
-
-            Object.keys(courses).forEach(courseId => {
-                if (!courses[courseId].evaluations) {
-                    courses[courseId].evaluations = [];
-                }
-                if (!courses[courseId].grades) {
-                    courses[courseId].grades = {};
-                }
-            });
-
-            if (savedDate !== currentDate) {
-                Object.keys(courses).forEach(courseId => {
-                    courses[courseId].students.forEach(student => {
-                        student.attendance = 'not-marked';
-                    });
-                });
-                localStorage.setItem('currentAttendanceDate', currentDate);
-                saveData();
-            }
-        }
-
-        function saveData() {
-            localStorage.setItem('courses', JSON.stringify(courses));
-            localStorage.setItem('currentCourse', currentCourse);
-            localStorage.setItem('currentAttendanceDate', currentDate);
-        }
-
-        function init() {
-            loadData();
-            document.getElementById('currentDate').textContent = currentDate;
-            renderTabs();
-            showCourse(currentCourse);
-            
-            document.addEventListener('click', function(e) {
-                const menu = document.getElementById('dropdownMenu');
-                const menuBtn = document.getElementById('menuBtn');
-                if (!menu.contains(e.target) && !menuBtn.contains(e.target)) {
-                    menu.classList.remove('active');
-                }
-            });
-        }
-
-        function toggleMenu() {
-            const menu = document.getElementById('dropdownMenu');
-            menu.classList.toggle('active');
-        }
-
-        function closeMenu() {
-            document.getElementById('dropdownMenu').classList.remove('active');
-        }
-
-        function switchView(view) {
-            currentView = view;
-            
-            document.querySelectorAll('.view-tab').forEach(tab => {
-                tab.classList.remove('active');
-            });
-            event.target.classList.add('active');
-
-            if (view === 'attendance') {
-                document.getElementById('attendanceView').style.display = 'block';
-                document.getElementById('gradesView').style.display = 'none';
-            } else {
-                document.getElementById('attendanceView').style.display = 'none';
-                document.getElementById('gradesView').style.display = 'block';
-                updateGradesTable();
-            }
-        }
-
-        function showAddCoursePrompt() {
-            const courseName = prompt('Ingresa el nombre del curso:');
-            if (courseName && courseName.trim()) {
-                addCourse(courseName.trim());
-            }
-        }
-
-        function addCourse(courseName) {
-            const existingCourse = Object.values(courses).find(course => 
-                course.name.toLowerCase() === courseName.toLowerCase()
-            );
-
-            if (existingCourse) {
-                alert('Ya existe un curso con ese nombre.');
-                return;
-            }
-
-            const courseId = 'course_' + Date.now();
-            courses[courseId] = {
-                id: courseId,
-                name: courseName,
-                students: [],
-                evaluations: [],
-                grades: {}
-            };
-
-            currentCourse = courseId;
-            saveData();
-            renderTabs();
-            showCourse(courseId);
-        }
-
-        function renderTabs() {
-            const tabsContainer = document.getElementById('courseTabs');
-            
-            if (Object.keys(courses).length === 0) {
-                tabsContainer.innerHTML = '<button class="add-tab-btn" onclick="showAddCoursePrompt()">+ Agregar Curso</button>';
-                return;
-            }
-
-            let tabsHTML = '';
-            Object.values(courses).forEach(course => {
-                const isActive = course.id === currentCourse ? 'active' : '';
-                tabsHTML += `<button class="tab ${isActive}" onclick="showCourse('${course.id}')">${course.name}</button>`;
-            });
-            tabsHTML += '<button class="add-tab-btn" onclick="showAddCoursePrompt()">+</button>';
-
-            tabsContainer.innerHTML = tabsHTML;
-        }
-
-        function showCourse(courseId) {
-            currentCourse = courseId;
-            currentView = 'attendance';
-            saveData();
-
-            const course = courses[courseId];
-            
-            document.getElementById('initialState').style.display = 'none';
-
-            if (course) {
-                document.getElementById('viewTabsContainer').style.display = 'block';
-                
-                document.querySelectorAll('.view-tab').forEach(tab => {
-                    tab.classList.remove('active');
-                });
-                document.querySelector('.view-tab').classList.add('active');
-
-                document.getElementById('attendanceView').style.display = 'block';
-                document.getElementById('gradesView').style.display = 'none';
-
-                document.getElementById('studentsListSection').style.display = 'block';
-                document.getElementById('statsSection').style.display = 'block';
-
-                document.getElementById('addColumnSection').style.display = 'block';
-                document.getElementById('gradesTableSection').style.display = 'block';
-                document.getElementById('gradesManagementSection').style.display = 'block';
-
-                document.getElementById('studentManagementSection').style.display = 'block';
-                document.getElementById('courseManagementSection').style.display = 'block';
-                document.getElementById('dataManagementSection').style.display = 'block';
-
-                document.getElementById('currentCourseName').textContent = course.name;
-
-                renderTabs();
-                updateStudentsList();
-                updateStats();
-            } else {
-                if (Object.keys(courses).length === 0) {
-                    document.getElementById('initialState').style.display = 'block';
-                    document.getElementById('viewTabsContainer').style.display = 'none';
-                    document.getElementById('attendanceView').style.display = 'none';
-                    document.getElementById('gradesView').style.display = 'none';
-                    document.getElementById('studentManagementSection').style.display = 'none';
-                    document.getElementById('courseManagementSection').style.display = 'none';
-                    document.getElementById('dataManagementSection').style.display = 'none';
-                    document.getElementById('currentCourseName').textContent = 'Sin curso seleccionado';
-                }
-            }
-        }
-
-        function renameCourse() {
-            closeMenu();
-            if (!currentCourse || !courses[currentCourse]) return;
-
-            const currentName = courses[currentCourse].name;
-            const newName = prompt('Nuevo nombre del curso:', currentName);
-            
-            if (newName && newName.trim() && newName.trim() !== currentName) {
-                const existingCourse = Object.values(courses).find(course => 
-                    course.name.toLowerCase() === newName.trim().toLowerCase() && course.id !== currentCourse
-                );
-
-                if (existingCourse) {
-                    alert('Ya existe un curso con ese nombre.');
-                    return;
-                }
-
-                courses[currentCourse].name = newName.trim();
-                saveData();
-                renderTabs();
-                document.getElementById('currentCourseName').textContent = newName.trim();
-            }
-        }
-
-        function deleteCourse() {
-            closeMenu();
-            if (!currentCourse || !courses[currentCourse]) return;
-
-            const courseName = courses[currentCourse].name;
-            if (confirm(`¿Estás seguro de que quieres eliminar el curso "${courseName}" y todos sus datos?`)) {
-                delete courses[currentCourse];
-                
-                const remainingCourses = Object.keys(courses);
-                currentCourse = remainingCourses.length > 0 ? remainingCourses[0] : null;
-                
-                saveData();
-                renderTabs();
-                showCourse(currentCourse);
-            }
-        }
-
-        function openAddStudentModal() {
-            closeMenu();
-            if (!currentCourse || !courses[currentCourse]) {
-                alert('Primero selecciona o crea un curso.');
-                return;
-            }
-            document.getElementById('addStudentModal').classList.add('active');
-            document.getElementById('modalStudentName').focus();
-        }
-
-        function closeAddStudentModal() {
-            document.getElementById('addStudentModal').classList.remove('active');
-            document.getElementById('modalStudentName').value = '';
-            document.getElementById('modalStudentLastName').value = '';
-        }
-
-        function addStudentFromModal() {
-            if (!currentCourse || !courses[currentCourse]) return;
-
-            const name = document.getElementById('modalStudentName').value.trim();
-            const lastName = document.getElementById('modalStudentLastName').value.trim();
-
-            if (name && lastName) {
-                const students = courses[currentCourse].students;
-                
-                const existingStudent = students.find(s => 
-                    s.name.toLowerCase() === name.toLowerCase() && 
-                    s.lastName.toLowerCase() === lastName.toLowerCase()
-                );
-
-                if (existingStudent) {
-                    alert('Este estudiante ya está registrado en el curso.');
-                    return;
-                }
-
-                const student = {
-                    id: Date.now(),
-                    name: name,
-                    lastName: lastName,
-                    attendance: 'not-marked'
-                };
-
-                students.push(student);
-                saveData();
-                updateStudentsList();
-                updateStats();
-                updateGradesTable();
-                closeAddStudentModal();
-            } else {
-                alert('Por favor, ingresa el nombre y apellido del estudiante.');
-            }
-        }
-
-        function openEditStudentsModal() {
-            closeMenu();
-            if (!currentCourse || !courses[currentCourse]) {
-                alert('Primero selecciona o crea un curso.');
-                return;
-            }
-
-            const students = courses[currentCourse].students;
-            const container = document.getElementById('editStudentsList');
-
-            let html = '<div style="display: flex; flex-direction: column; gap: 12px;">';
-            
-            html += `
-                <div style="border: 2px solid #37352f; border-radius: 4px; padding: 12px; background: #f7f6f3;">
-                    <div style="font-weight: 600; margin-bottom: 8px; color: #37352f; font-size: 14px;">Nuevo Estudiante</div>
-                    <div style="display: flex; gap: 8px;">
-                        <input type="text" 
-                            id="new-student-name" 
-                            style="flex: 1; padding: 6px 8px; border: 1px solid #e9e9e7; border-radius: 4px; font-size: 14px;"
-                            placeholder="Nombre">
-                        <input type="text" 
-                            id="new-student-lastname" 
-                            style="flex: 1; padding: 6px 8px; border: 1px solid #e9e9e7; border-radius: 4px; font-size: 14px;"
-                            placeholder="Apellido">
-                        <button onclick="addStudentFromEditModal()" 
-                            style="padding: 6px 16px; background: #37352f; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 13px; white-space: nowrap;">
-                            Agregar
-                        </button>
-                    </div>
-                </div>
-            `;
-
-            if (students.length === 0) {
-                html += '<p style="text-align: center; color: #787774; padding: 20px;">No hay estudiantes registrados. Agrega el primero arriba.</p>';
-            } else {
-                students.forEach(student => {
-                    html += `
-                        <div style="border: 1px solid #e9e9e7; border-radius: 4px; padding: 12px;">
-                            <div style="display: flex; gap: 8px; align-items: center;">
-                                <input type="text" value="${student.name}" 
-                                    id="edit-name-${student.id}" 
-                                    onchange="autoSaveStudentEdit(${student.id})"
-                                    style="flex: 1; padding: 6px 8px; border: 1px solid #e9e9e7; border-radius: 4px; font-size: 14px;"
-                                    placeholder="Nombre">
-                                <input type="text" value="${student.lastName}" 
-                                    id="edit-lastname-${student.id}" 
-                                    onchange="autoSaveStudentEdit(${student.id})"
-                                    style="flex: 1; padding: 6px 8px; border: 1px solid #e9e9e7; border-radius: 4px; font-size: 14px;"
-                                    placeholder="Apellido">
-                                <button onclick="removeStudent(${student.id}); updateEditStudentsList();" 
-                                    style="padding: 6px 12px; background: #f7f6f3; color: #e74c3c; border: 1px solid #e9e9e7; border-radius: 4px; cursor: pointer; font-size: 13px;">
-                                    Eliminar
-                                </button>
-                            </div>
-                        </div>
-                    `;
-                });
-            }
-            html += '</div>';
-            container.innerHTML = html;
-
-            document.getElementById('editStudentsModal').classList.add('active');
-            
-            setTimeout(() => {
-                const newNameInput = document.getElementById('new-student-name');
-                if (newNameInput) newNameInput.focus();
-            }, 100);
-        }
-
-        function closeEditStudentsModal() {
-            document.getElementById('editStudentsModal').classList.remove('active');
-        }
-
-        function autoSaveStudentEdit(studentId) {
-            if (!currentCourse || !courses[currentCourse]) return;
-
-            const newName = document.getElementById(`edit-name-${studentId}`).value.trim();
-            const newLastName = document.getElementById(`edit-lastname-${studentId}`).value.trim();
-
-            if (!newName || !newLastName) {
-                return;
-            }
-
-            const student = courses[currentCourse].students.find(s => s.id === studentId);
-            if (student) {
-                student.name = newName;
-                student.lastName = newLastName;
-                saveData();
-                updateStudentsList();
-                updateGradesTable();
-            }
-        }
-
-        function addStudentFromEditModal() {
-            if (!currentCourse || !courses[currentCourse]) return;
-
-            const name = document.getElementById('new-student-name').value.trim();
-            const lastName = document.getElementById('new-student-lastname').value.trim();
-
-            if (!name || !lastName) {
-                alert('Por favor, ingresa el nombre y apellido del estudiante.');
-                return;
-            }
-
-            const students = courses[currentCourse].students;
-            
-            const existingStudent = students.find(s => 
-                s.name.toLowerCase() === name.toLowerCase() && 
-                s.lastName.toLowerCase() === lastName.toLowerCase()
-            );
-
-            if (existingStudent) {
-                alert('Este estudiante ya está registrado en el curso.');
-                return;
-            }
-
-            const student = {
-                id: Date.now(),
-                name: name,
-                lastName: lastName,
-                attendance: 'not-marked'
-            };
-
-            students.push(student);
-            saveData();
-            updateStudentsList();
-            updateStats();
-            updateGradesTable();
-            
-            updateEditStudentsList();
-        }
-
-        function updateEditStudentsList() {
-            if (document.getElementById('editStudentsModal').classList.contains('active')) {
-                openEditStudentsModal();
-            }
-        }
-
-        function markAttendance(studentId, status) {
-            if (!currentCourse || !courses[currentCourse]) return;
-
-            const student = courses[currentCourse].students.find(s => s.id === studentId);
-            if (student) {
-                student.attendance = status;
-                saveData();
-                updateStudentsList();
-                updateStats();
-            }
-        }
-
-        function removeStudent(studentId) {
-            if (!currentCourse || !courses[currentCourse]) return;
-
-            if (confirm('¿Estás seguro de que quieres eliminar este estudiante?')) {
-                courses[currentCourse].students = courses[currentCourse].students.filter(s => s.id !== studentId);
-                
-                Object.keys(courses[currentCourse].grades).forEach(evalId => {
-                    delete courses[currentCourse].grades[evalId][studentId];
-                });
-                
-                saveData();
-                updateStudentsList();
-                updateStats();
-                updateGradesTable();
-            }
-        }
-
-        function updateStudentsList() {
-            const container = document.getElementById('studentsList');
-
-            if (!currentCourse || !courses[currentCourse] || courses[currentCourse].students.length === 0) {
-                container.innerHTML = `
-                    <div class="empty-state">
-                        <div class="empty-state-icon">👨‍🎓</div>
-                        <p>No hay estudiantes registrados en este curso.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            const students = courses[currentCourse].students;
-            const studentsHTML = students.map(student => {
-                const statusText = {
-                    'present': 'Presente',
-                    'absent': 'Ausente',
-                    'not-marked': 'Sin marcar'
-                };
-
-                return `
-                    <div class="student-item">
-                        <div class="student-info">
-                            <strong>${student.name} ${student.lastName}</strong>
-                            <span class="attendance-status ${student.attendance}">
-                                ${statusText[student.attendance]}
-                            </span>
-                        </div>
-                        <div class="student-actions">
-                            <button class="btn btn-small btn-success" onclick="markAttendance(${student.id}, 'present')">
-                                ✓ Presente
-                            </button>
-                            <button class="btn btn-small btn-danger" onclick="markAttendance(${student.id}, 'absent')">
-                                ✗ Ausente
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            container.innerHTML = studentsHTML;
-        }
-
-        function updateStats() {
-            if (!currentCourse || !courses[currentCourse]) {
-                document.getElementById('totalStudents').textContent = '0';
-                document.getElementById('presentStudents').textContent = '0';
-                document.getElementById('absentStudents').textContent = '0';
-                document.getElementById('attendancePercentage').textContent = '0%';
-                return;
-            }
-
-            const students = courses[currentCourse].students;
-            const total = students.length;
-            const present = students.filter(s => s.attendance === 'present').length;
-            const absent = students.filter(s => s.attendance === 'absent').length;
-            const percentage = total > 0 ? Math.round((present / total) * 100) : 0;
-
-            document.getElementById('totalStudents').textContent = total;
-            document.getElementById('presentStudents').textContent = present;
-            document.getElementById('absentStudents').textContent = absent;
-            document.getElementById('attendancePercentage').textContent = percentage + '%';
-        }
-
-        function addEvaluationColumn() {
-            if (!currentCourse || !courses[currentCourse]) return;
-
-            const date = document.getElementById('evaluationDate').value;
-            const description = document.getElementById('evaluationDescription').value.trim();
-
-            if (!date || !description) {
-                alert('Por favor completa la fecha y descripción de la evaluación.');
-                return;
-            }
-
-            const evaluation = {
-                id: 'eval_' + Date.now(),
-                date: date,
-                description: description
-            };
-
-            courses[currentCourse].evaluations.push(evaluation);
-            courses[currentCourse].grades[evaluation.id] = {};
-
-            document.getElementById('evaluationDate').value = '';
-            document.getElementById('evaluationDescription').value = '';
-
-            saveData();
-            updateGradesTable();
-        }
-
-        function updateGradesTable() {
-            if (!currentCourse || !courses[currentCourse]) return;
-
-            const course = courses[currentCourse];
-            const students = course.students;
-            const evaluations = course.evaluations || [];
-
-            const thead = document.querySelector('#gradesTable thead tr');
-            let headersHTML = '<th>Estudiante</th>';
-            
-            evaluations.forEach(eval => {
-                const formattedDate = new Date(eval.date + 'T00:00:00').toLocaleDateString('es-ES');
-                headersHTML += `
-                    <th>
-                        <div class="column-header">
-                            <span class="column-date">${formattedDate}</span>
-                            <span class="column-description">${eval.description}</span>
-                            <button class="delete-column-btn" onclick="deleteEvaluationColumn('${eval.id}')">Eliminar</button>
-                        </div>
-                    </th>
-                `;
-            });
-
-            thead.innerHTML = headersHTML;
-
-            const tbody = document.getElementById('gradesTableBody');
-
-            if (students.length === 0) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="${evaluations.length + 1}" style="text-align: center; padding: 40px; color: #787774;">
-                            No hay estudiantes registrados en este curso.
-                        </td>
-                    </tr>
-                `;
-                return;
-            }
-
-            let rowsHTML = '';
-            students.forEach(student => {
-                rowsHTML += `
-                    <tr>
-                        <td class="student-name-cell">${student.name} ${student.lastName}</td>
-                `;
-
-                evaluations.forEach(eval => {
-                    const grade = course.grades[eval.id]?.[student.id] || '';
-                    rowsHTML += `
-                        <td>
-                            <input 
-                                type="text" 
-                                class="grade-input" 
-                                value="${grade}"
-                                onchange="updateGrade('${eval.id}', ${student.id}, this.value)"
-                                placeholder="-"
-                            >
-                        </td>
-                    `;
-                });
-
-                rowsHTML += '</tr>';
-            });
-
-            tbody.innerHTML = rowsHTML;
-        }
-
-        function updateGrade(evalId, studentId, grade) {
-            if (!currentCourse || !courses[currentCourse]) return;
-
-            if (!courses[currentCourse].grades[evalId]) {
-                courses[currentCourse].grades[evalId] = {};
-            }
-
-            courses[currentCourse].grades[evalId][studentId] = grade.trim();
-            saveData();
-        }
-
-        function deleteEvaluationColumn(evalId) {
-            if (!currentCourse || !courses[currentCourse]) return;
-
-            if (confirm('¿Estás seguro de que quieres eliminar esta evaluación y todas sus calificaciones?')) {
-                courses[currentCourse].evaluations = courses[currentCourse].evaluations.filter(e => e.id !== evalId);
-                delete courses[currentCourse].grades[evalId];
-                
-                saveData();
-                updateGradesTable();
-            }
-        }
-
-        function exportGrades() {
-            if (!currentCourse || !courses[currentCourse]) {
-                alert('No hay curso seleccionado.');
-                return;
-            }
-
-            const course = courses[currentCourse];
-            const students = course.students;
-            const evaluations = course.evaluations || [];
-
-            if (evaluations.length === 0) {
-                alert('No hay evaluaciones para exportar.');
-                return;
-            }
-
-            let exportText = `EVALUACIONES - ${course.name}\n`;
-            exportText += `Fecha de exportación: ${new Date().toLocaleDateString('es-ES')}\n`;
-            exportText += `=====================================\n\n`;
-
-            exportText += 'Estudiante';
-            evaluations.forEach(eval => {
-                const date = new Date(eval.date + 'T00:00:00').toLocaleDateString('es-ES');
-                exportText += `\t${date} - ${eval.description}`;
-            });
-            exportText += '\n';
-
-            students.forEach(student => {
-                exportText += `${student.name} ${student.lastName}`;
-                evaluations.forEach(eval => {
-                    const grade = course.grades[eval.id]?.[student.id] || '-';
-                    exportText += `\t${grade}`;
-                });
-                exportText += '\n';
-            });
-
-            const blob = new Blob([exportText], { type: 'text/plain;charset=utf-8' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = `evaluaciones_${course.name.replace(/\s+/g, '_')}_${new Date().toLocaleDateString('es-ES').replace(/\//g, '-')}.txt`;
-            link.click();
-        }
-
-        function clearAllGrades() {
-            if (!currentCourse || !courses[currentCourse]) return;
-
-            if (confirm('¿Estás seguro de que quieres borrar TODAS las calificaciones? Las evaluaciones se mantendrán pero sin notas.')) {
-                Object.keys(courses[currentCourse].grades).forEach(evalId => {
-                    courses[currentCourse].grades[evalId] = {};
-                });
-                
-                saveData();
-                updateGradesTable();
-                alert('Todas las calificaciones han sido eliminadas.');
-            }
-        }
-
-        function exportData() {
-            closeMenu();
-            if (!currentCourse || !courses[currentCourse]) {
-                alert('No hay curso seleccionado.');
-                return;
-            }
-
-            const course = courses[currentCourse];
-            const students = course.students;
-            const date = new Date().toLocaleDateString('es-ES');
-            const presentStudents = students.filter(s => s.attendance === 'present');
-            const absentStudents = students.filter(s => s.attendance === 'absent');
-            
-            let exportText = `LISTA DE ASISTENCIA - ${course.name}\n`;
-            exportText += `Fecha: ${date}\n`;
-            exportText += `=====================================\n\n`;
-            exportText += `PRESENTES (${presentStudents.length}):\n`;
-            presentStudents.forEach((student, index) => {
-                exportText += `${index + 1}. ${student.name} ${student.lastName}\n`;
-            });
-            
-            exportText += `\nAUSENTES (${absentStudents.length}):\n`;
-            absentStudents.forEach((student, index) => {
-                exportText += `${index + 1}. ${student.name} ${student.lastName}\n`;
-            });
-            
-            exportText += `\nRESUMEN:\n`;
-            exportText += `Total estudiantes: ${students.length}\n`;
-            exportText += `Presentes: ${presentStudents.length}\n`;
-            exportText += `Ausentes: ${absentStudents.length}\n`;
-            exportText += `Porcentaje de asistencia: ${students.length > 0 ? Math.round((presentStudents.length / students.length) * 100) : 0}%\n`;
-            
-            const blob = new Blob([exportText], { type: 'text/plain;charset=utf-8' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = `asistencia_${course.name.replace(/\s+/g, '_')}_${date.replace(/\//g, '-')}.txt`;
-            link.click();
-        }
-
-        function shareAsImage() {
-            closeMenu();
-            if (!currentCourse || !courses[currentCourse] || courses[currentCourse].students.length === 0) {
-                alert('No hay estudiantes para generar la imagen.');
-                return;
-            }
-
-            const course = courses[currentCourse];
-            const students = course.students;
-
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-            
-            const width = 800;
-            const headerHeight = 140;
-            const studentHeight = 50;
-            const padding = 30;
-            const height = headerHeight + (students.length * studentHeight) + (padding * 3) + 80;
-            
-            canvas.width = width;
-            canvas.height = height;
-
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, width, height);
-
-            ctx.fillStyle = '#2c3e50';
-            ctx.font = 'bold 16px Arial';
-            ctx.textAlign = 'center';
-            ctx.fillText(`RESUMEN: ${total} estudiantes • ${present} presentes • ${absent} ausentes • ${percentage}% asistencia`, width / 2, statsY + 30);
-
-            canvas.toBlob(function(blob) {
-                const url = URL.createObjectURL(blob);
-                const date = new Date().toLocaleDateString('es-ES').replace(/\//g, '-');
-                const fileName = `asistencia_${course.name.replace(/\s+/g, '_')}_${date}`;
-                
-                if (navigator.share) {
-                    const file = new File([blob], `${fileName}.png`, { type: 'image/png' });
-                    navigator.share({
-                        title: `Lista de Asistencia - ${course.name}`,
-                        text: `Lista de asistencia del curso ${course.name} - ${currentDate}`,
-                        files: [file]
-                    }).catch(err => {
-                        console.log('Error al compartir:', err);
-                        downloadImage(url, fileName);
-                    });
-                } else {
-                    downloadImage(url, fileName);
-                }
-            }, 'image/png');
-        }
-
-        function downloadImage(url, fileName) {
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = `${fileName}.png`;
-            link.click();
-            URL.revokeObjectURL(url);
-            alert('¡Imagen generada! Se ha descargado la lista de asistencia.');
-        }
-
-        function clearCourseData() {
-            closeMenu();
-            if (!currentCourse || !courses[currentCourse]) return;
-
-            const courseName = courses[currentCourse].name;
-            if (confirm(`¿Estás seguro de que quieres eliminar todos los estudiantes del curso "${courseName}"?`)) {
-                courses[currentCourse].students = [];
-                courses[currentCourse].grades = {};
-                saveData();
-                updateStudentsList();
-                updateStats();
-                updateGradesTable();
-                alert('Todos los estudiantes han sido eliminados del curso.');
-            }
-        }
-
-        function resetAttendance() {
-            closeMenu();
-            if (!currentCourse || !courses[currentCourse]) return;
-
-            const courseName = courses[currentCourse].name;
-            if (confirm(`¿Quieres resetear la asistencia del curso "${courseName}"? Los estudiantes se mantendrán pero su asistencia se marcará como "Sin marcar".`)) {
-                courses[currentCourse].students.forEach(student => {
-                    student.attendance = 'not-marked';
-                });
-                saveData();
-                updateStudentsList();
-                updateStats();
-                alert('La asistencia ha sido reseteada.');
-            }
-        }
-
-        document.addEventListener('DOMContentLoaded', function() {
-            const modalStudentNameInput = document.getElementById('modalStudentName');
-            const modalStudentLastNameInput = document.getElementById('modalStudentLastName');
-
-            if (modalStudentNameInput) {
-                modalStudentNameInput.addEventListener('keypress', function(e) {
-                    if (e.key === 'Enter') {
-                        modalStudentLastNameInput.focus();
-                    }
-                });
-            }
-
-            if (modalStudentLastNameInput) {
-                modalStudentLastNameInput.addEventListener('keypress', function(e) {
-                    if (e.key === 'Enter') {
-                        addStudentFromModal();
-                    }
-                });
-            }
-
-            document.getElementById('editStudentsList').addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') {
-                    if (e.target.id === 'new-student-name') {
-                        const lastNameInput = document.getElementById('new-student-lastname');
-                        if (lastNameInput) lastNameInput.focus();
-                    } else if (e.target.id === 'new-student-lastname') {
-                        addStudentFromEditModal();
-                    }
-                }
-            });
-        });
-
-        init();
-    </script>
+    <input type="file" id="jsonFileInput" accept=".json" style="display: none;" onchange="importJSON(event)" />
+    <div class="notification-container" id="notificationContainer"></div>
+    <script src="script.js"></script>
 </body>
+
 </html>
